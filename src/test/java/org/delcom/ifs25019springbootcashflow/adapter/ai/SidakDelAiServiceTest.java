@@ -68,6 +68,27 @@ class SidakDelAiServiceTest {
     }
 
     @Test
+    void interruptedRequestRestoresInterruptFlagAndFallsBack() throws Exception {
+        HttpClient client = mock(HttpClient.class);
+        doThrow(new InterruptedException("dihentikan")).when(client).send(any(HttpRequest.class), any());
+        SidakDelAiService ai = inject(new SidakDelAiService("http://localhost:9999/v1", "k", "m"), client);
+
+        try {
+            assertTrue(ai.answer("kamar").contains("Demerit kamar dan individu"));
+            assertTrue(Thread.currentThread().isInterrupted());
+        } finally {
+            Thread.interrupted(); // bersihkan flag interrupt agar tidak mengganggu test lain
+        }
+
+        try {
+            assertTrue(ai.analyze(List.of("fakta1")).contains("fakta1"));
+            assertTrue(Thread.currentThread().isInterrupted());
+        } finally {
+            Thread.interrupted();
+        }
+    }
+
+    @Test
     void invalidRemoteResponsesFallBack() throws Exception {
         HttpClient client = mock(HttpClient.class);
         doReturn(
