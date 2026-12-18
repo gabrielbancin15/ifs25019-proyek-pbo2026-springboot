@@ -3,7 +3,8 @@ package org.delcom.ifs25019springbootcashflow.adapter.repository;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
-import java.sql.Timestamp;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -71,12 +72,12 @@ public class SidakDelService {
     public List<Violation> violations(boolean supervisor, String username) {
         String sql = "SELECT id,target_type,target_name,category,description,status,created_by,created_at FROM sidak_violations " +
                 (supervisor ? "" : "WHERE student_username=? ") + "ORDER BY created_at DESC LIMIT 300";
-        return supervisor ? jdbc.query(sql, (r,n) -> violation(r.getLong(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5),r.getString(6),r.getString(7),r.getTimestamp(8)))
-                : jdbc.query(sql, (r,n) -> violation(r.getLong(1),r.getString(2),r.getString(3),r.getString(4),r.getString(5),r.getString(6),r.getString(7),r.getTimestamp(8)), username);
+        return supervisor ? jdbc.query(sql, this::mapViolation) : jdbc.query(sql, this::mapViolation, username);
     }
 
-    private Violation violation(long id,String type,String target,String category,String desc,String status,String by,Timestamp at) {
-        return new Violation(id,type,target,category,desc,status,by,at.toLocalDateTime());
+    private Violation mapViolation(ResultSet r, int rowNum) throws SQLException {
+        return new Violation(r.getLong(1), r.getString(2), r.getString(3), r.getString(4),
+                r.getString(5), r.getString(6), r.getString(7), r.getTimestamp(8).toLocalDateTime());
     }
 
     public String addViolation(String type, String target, String studentUsername, String category, String description, String actor) {

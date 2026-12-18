@@ -13,6 +13,7 @@ import java.util.Map;
 
 /** Asisten SidakDel dengan fallback lokal jika endpoint AI belum dikonfigurasi. */
 public class SidakDelAiService {
+    private static final String CONTENT = "content";
     private final String endpoint;
     private final String apiKey;
     private final String model;
@@ -44,15 +45,20 @@ public class SidakDelAiService {
             String url = endpoint.endsWith("/") ? endpoint.substring(0, endpoint.length() - 1) : endpoint;
             if (!url.endsWith("/chat/completions")) url += "/chat/completions";
             String body = mapper.writeValueAsString(Map.of("model", model, "messages", List.of(
-                    Map.of("role", "system", "content", system), Map.of("role", "user", "content", userMessage)), "temperature", 0.2));
+                    Map.of("role", "system", CONTENT, system), Map.of("role", "user", CONTENT, userMessage)), "temperature", 0.2));
             HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).timeout(Duration.ofSeconds(35))
                     .header("Content-Type", "application/json").header("Authorization", "Bearer " + apiKey)
                     .POST(HttpRequest.BodyPublishers.ofString(body)).build();
             HttpResponse<String> result = client.send(request, HttpResponse.BodyHandlers.ofString());
             if (result.statusCode() < 200 || result.statusCode() >= 300) return null;
-            JsonNode content = mapper.readTree(result.body()).path("choices").path(0).path("message").path("content");
+            JsonNode content = mapper.readTree(result.body()).path("choices").path(0).path("message").path(CONTENT);
             return content.isMissingNode() || content.isNull() || content.asText().isBlank() ? null : content.asText().trim();
-        } catch (Exception ignored) { return null; }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     private String localAnswer(String raw) {

@@ -1,5 +1,6 @@
 package org.delcom.ifs25019springbootcashflow.framework.view;
 
+import static org.delcom.ifs25019springbootcashflow.framework.view.UiConst.*;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
@@ -69,9 +70,9 @@ public class FinanceView extends VerticalLayout {
     private final Paragraph statusLabel = new Paragraph();
     private final Span emptyState = new Span(EMPTY_TEXT);
     private final Span totalCount = new Span("0");
-    private final Span incomeTotal = new Span("Rp 0.00");
-    private final Span expenseTotal = new Span("Rp 0.00");
-    private final Span balanceTotal = new Span("Rp 0.00");
+    private final Span incomeTotal = new Span(ZERO_RUPIAH);
+    private final Span expenseTotal = new Span(ZERO_RUPIAH);
+    private final Span balanceTotal = new Span(ZERO_RUPIAH);
 
     public FinanceView(
             FinanceUseCase financeUseCase,
@@ -88,21 +89,21 @@ public class FinanceView extends VerticalLayout {
         setPadding(false);
         setSpacing(false);
         getStyle()
-                .set("background", "#F3F4F6")
-                .set("padding", "0.75rem")
-                .set("min-height", "0")
-                .set("box-sizing", "border-box");
+                .set(BACKGROUND, "#F3F4F6")
+                .set(PADDING, "0.75rem")
+                .set(MIN_HEIGHT, "0")
+                .set(BOX_SIZING, BORDER_BOX);
 
         H1 title = new H1("Cashflow Saya");
         title.getStyle()
-                .set("margin", "0")
-                .set("font-size", "1.45rem")
-                .set("line-height", "1.2");
+                .set(MARGIN, "0")
+                .set(FONT_SIZE, "1.45rem")
+                .set(LINE_HEIGHT, "1.2");
 
         statusLabel.getStyle()
-                .set("margin", "0")
-                .set("font-size", "0.875rem")
-                .set("color", "#4B5563");
+                .set(MARGIN, "0")
+                .set(FONT_SIZE, "0.875rem")
+                .set(COLOR, COLOR_GRAY_600);
 
         configureGrid();
         configureToolbar();
@@ -110,7 +111,7 @@ public class FinanceView extends VerticalLayout {
         Div card = PageCard.wrap(title, buildSummaryCards(), buildToolbar(), statusLabel, grid);
         add(card);
         expand(card);
-        card.getStyle().set("min-height", "0");
+        card.getStyle().set(MIN_HEIGHT, "0");
         refreshAll();
     }
 
@@ -120,14 +121,14 @@ public class FinanceView extends VerticalLayout {
 
     private HorizontalLayout buildSummaryCards() {
         HorizontalLayout summary = new HorizontalLayout(
-                createSummaryCard("Jumlah Transaksi", totalCount, "#DBEAFE", "#1D4ED8", "#1E40AF"),
+                createSummaryCard("Jumlah Transaksi", totalCount, "#DBEAFE", COLOR_BLUE_700, "#1E40AF"),
                 createSummaryCard("Total Pemasukan", incomeTotal, "#DCFCE7", "#16A34A", "#166534"),
                 createSummaryCard("Total Pengeluaran", expenseTotal, "#FEE2E2", "#DC2626", "#991B1B"),
                 createSummaryCard("Saldo", balanceTotal, "#FEF3C7", "#D97706", "#92400E")
         );
         summary.setWidthFull();
         summary.setSpacing(true);
-        summary.getStyle().set("align-items", "stretch");
+        summary.getStyle().set(ALIGN_ITEMS, "stretch");
         return summary;
     }
 
@@ -140,29 +141,29 @@ public class FinanceView extends VerticalLayout {
     ) {
         Span caption = new Span(label);
         caption.getStyle()
-                .set("display", "block")
-                .set("font-size", "0.8rem")
-                .set("font-weight", "500")
-                .set("color", accent);
+                .set(DISPLAY, BLOCK)
+                .set(FONT_SIZE, "0.8rem")
+                .set(FONT_WEIGHT, "500")
+                .set(COLOR, accent);
 
         value.getStyle()
-                .set("display", "block")
+                .set(DISPLAY, BLOCK)
                 .set("margin-top", "0.15rem")
-                .set("font-size", "1.35rem")
-                .set("font-weight", "700")
-                .set("line-height", "1.1")
-                .set("color", valueColor);
+                .set(FONT_SIZE, "1.35rem")
+                .set(FONT_WEIGHT, "700")
+                .set(LINE_HEIGHT, "1.1")
+                .set(COLOR, valueColor);
 
         Div card = new Div(caption, value);
         card.getStyle()
                 .set("flex", "1")
                 .set("min-width", "0")
-                .set("background", background)
-                .set("border", "1px solid " + accent)
+                .set(BACKGROUND, background)
+                .set(BORDER, "1px solid " + accent)
                 .set("border-left", "4px solid " + accent)
-                .set("border-radius", "10px")
-                .set("padding", "0.55rem 0.85rem")
-                .set("box-sizing", "border-box");
+                .set(BORDER_RADIUS, "10px")
+                .set(PADDING, "0.55rem 0.85rem")
+                .set(BOX_SIZING, BORDER_BOX);
         return card;
     }
 
@@ -190,7 +191,7 @@ public class FinanceView extends VerticalLayout {
                 .setComparator(Transaction::getId);
 
         grid.addColumn(Transaction::getDescription)
-                .setHeader("Keterangan")
+                .setHeader(LABEL_DESCRIPTION)
                 .setKey("description")
                 .setFlexGrow(1)
                 .setSortable(true)
@@ -241,19 +242,19 @@ public class FinanceView extends VerticalLayout {
         Span badge = new Span(presenter.formatType(transaction));
         boolean income = transaction.isIncome();
         badge.getStyle()
-                .set("padding", "0.15rem 0.6rem")
-                .set("border-radius", "999px")
-                .set("font-size", "0.8rem")
-                .set("font-weight", "600")
-                .set("background", income ? "#DCFCE7" : "#FEE2E2")
-                .set("color", income ? "#166534" : "#991B1B");
+                .set(PADDING, "0.15rem 0.6rem")
+                .set(BORDER_RADIUS, "999px")
+                .set(FONT_SIZE, "0.8rem")
+                .set(FONT_WEIGHT, "600")
+                .set(BACKGROUND, income ? "#DCFCE7" : "#FEE2E2")
+                .set(COLOR, income ? "#166534" : "#991B1B");
         return badge;
     }
 
     private HorizontalLayout createActionButtons(Transaction transaction) {
         Button deleteButton = new Button("Hapus", VaadinIcon.TRASH.create(), event -> openDeleteDialog(transaction));
         deleteButton.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_TERTIARY_INLINE);
-        deleteButton.getStyle().set("cursor", "pointer");
+        deleteButton.getStyle().set(CURSOR, POINTER);
         return new HorizontalLayout(deleteButton);
     }
 
@@ -296,22 +297,22 @@ public class FinanceView extends VerticalLayout {
         Button incomeButton = new Button("Pemasukan", VaadinIcon.ARROW_CIRCLE_DOWN_O.create(),
                 event -> openAddDialog(TransactionType.INCOME));
         incomeButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_SUCCESS);
-        incomeButton.getStyle().set("cursor", "pointer");
+        incomeButton.getStyle().set(CURSOR, POINTER);
 
         Button expenseButton = new Button("Pengeluaran", VaadinIcon.ARROW_CIRCLE_UP_O.create(),
                 event -> openAddDialog(TransactionType.EXPENSE));
         expenseButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_ERROR);
-        expenseButton.getStyle().set("cursor", "pointer");
+        expenseButton.getStyle().set(CURSOR, POINTER);
 
         Button searchButton = new Button("Cari", VaadinIcon.SEARCH.create(), event -> applyFilters());
-        searchButton.getStyle().set("cursor", "pointer");
+        searchButton.getStyle().set(CURSOR, POINTER);
 
         Button refreshButton = new Button("Muat Ulang", VaadinIcon.REFRESH.create(), event -> refreshAll());
-        refreshButton.getStyle().set("cursor", "pointer");
+        refreshButton.getStyle().set(CURSOR, POINTER);
 
         Button aiButton = new Button("Generate AI", VaadinIcon.MAGIC.create(), event -> openAiDialog());
         aiButton.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
-        aiButton.getStyle().set("cursor", "pointer");
+        aiButton.getStyle().set(CURSOR, POINTER);
 
         HorizontalLayout toolbar = new HorizontalLayout(
                 searchField, typeFilter, sortSelect, searchButton, refreshButton, aiButton, incomeButton, expenseButton
@@ -328,7 +329,7 @@ public class FinanceView extends VerticalLayout {
         loadingBar.setVisible(false);
 
         Span hint = new Span("Tuliskan catatan keuangan Anda; AI akan mengubahnya menjadi daftar transaksi:");
-        hint.getStyle().set("font-size", "0.875rem").set("color", "#4B5563");
+        hint.getStyle().set(FONT_SIZE, "0.875rem").set(COLOR, COLOR_GRAY_600);
 
         TextArea promptArea = new TextArea("Catatan Keuangan");
         promptArea.setPlaceholder("Contoh: Gaji masuk 5 juta, bayar kos 1,2 juta, makan siang 35 ribu...");
@@ -336,7 +337,7 @@ public class FinanceView extends VerticalLayout {
         promptArea.setMinHeight("100px");
 
         Grid<AiGeneratedTransaction> previewGrid = new Grid<>(AiGeneratedTransaction.class, false);
-        previewGrid.addColumn(AiGeneratedTransaction::description).setHeader("Keterangan").setFlexGrow(2);
+        previewGrid.addColumn(AiGeneratedTransaction::description).setHeader(LABEL_DESCRIPTION).setFlexGrow(2);
         previewGrid.addColumn(item -> presenter.formatMoney(item.amount())).setHeader("Jumlah").setFlexGrow(1);
         previewGrid.addColumn(item -> item.type().label()).setHeader("Tipe").setFlexGrow(1);
         previewGrid.setWidthFull();
@@ -350,86 +351,17 @@ public class FinanceView extends VerticalLayout {
         applyButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         applyButton.setEnabled(false);
 
-        Button cancelButton = new Button("Batal", VaadinIcon.CLOSE.create(), event -> dialog.close());
+        Button cancelButton = new Button(LABEL_CANCEL, VaadinIcon.CLOSE.create(), event -> dialog.close());
 
         Button generateButton = new Button("Proses AI", VaadinIcon.MAGIC.create());
         generateButton.addThemeVariants(ButtonVariant.LUMO_SUCCESS);
-        generateButton.getStyle().set("cursor", "pointer");
+        generateButton.getStyle().set(CURSOR, POINTER);
 
-        generateButton.addClickListener(event -> {
-            String promptText = promptArea.getValue();
-            if (promptText == null || promptText.trim().isEmpty()) {
-                showError("Prompt catatan keuangan tidak boleh kosong");
-                return;
-            }
-            if (financeAiUseCase == null) {
-                showError("Layanan AI belum tersedia");
-                return;
-            }
+        generateButton.addClickListener(event -> generateAiTransactions(
+                promptArea, previewGrid, generatedItems, loadingBar, generateButton, applyButton, cancelButton));
 
-            UI ui = UI.getCurrent();
-            setAiBusy(true, loadingBar, generateButton, applyButton, cancelButton, promptArea);
-            ui.setPollInterval(400);
-
-            String prompt = promptText.trim();
-            CompletableFuture.supplyAsync(() -> {
-                try {
-                    return financeAiUseCase.generateTransactions(prompt);
-                } catch (DomainException ex) {
-                    throw new RuntimeException(ex);
-                }
-            }).whenComplete((result, error) -> ui.access(() -> {
-                try {
-                    if (error != null) {
-                        Throwable cause = error.getCause() != null ? error.getCause() : error;
-                        generatedItems.clear();
-                        previewGrid.setItems(generatedItems);
-                        previewGrid.setVisible(false);
-                        showError("Gagal menghasilkan konten AI: " + cause.getMessage());
-                        return;
-                    }
-                    generatedItems.clear();
-                    generatedItems.addAll(result);
-                    previewGrid.setItems(generatedItems);
-                    previewGrid.setVisible(true);
-                    showSuccess("AI berhasil menghasilkan " + generatedItems.size() + " transaksi");
-                } finally {
-                    setAiBusy(false, loadingBar, generateButton, applyButton, cancelButton, promptArea);
-                    applyButton.setEnabled(!generatedItems.isEmpty());
-                    ui.setPollInterval(-1);
-                }
-            }));
-        });
-
-        applyButton.addClickListener(event -> {
-            if (generatedItems.isEmpty()) {
-                showError("Tidak ada transaksi yang dapat ditambahkan");
-                return;
-            }
-            loadingBar.setVisible(true);
-            applyButton.setEnabled(false);
-            generateButton.setEnabled(false);
-            cancelButton.setEnabled(false);
-            try {
-                User user = requireUser();
-                if (financeAiUseCase != null) {
-                    financeAiUseCase.saveGeneratedTransactions(user.getId(), generatedItems);
-                } else {
-                    for (AiGeneratedTransaction item : generatedItems) {
-                        financeUseCase.addTransaction(user.getId(), item.description(), item.amount(), item.type());
-                    }
-                }
-                showSuccess("Berhasil menambahkan " + generatedItems.size() + " transaksi dari AI");
-                dialog.close();
-                refreshAll();
-            } catch (ValidationException ex) {
-                showError("Validasi gagal: " + ex.getMessage());
-                loadingBar.setVisible(false);
-                applyButton.setEnabled(true);
-                generateButton.setEnabled(true);
-                cancelButton.setEnabled(true);
-            }
-        });
+        applyButton.addClickListener(event -> applyAiTransactions(
+                dialog, generatedItems, loadingBar, generateButton, applyButton, cancelButton));
 
         HorizontalLayout promptActionRow = new HorizontalLayout(generateButton);
         promptActionRow.setWidthFull();
@@ -439,13 +371,13 @@ public class FinanceView extends VerticalLayout {
         body.setPadding(false);
         body.setSpacing(true);
 
-        buildDialog(dialog, "Generate Transaksi dengan AI", DialogTone.PRIMARY, loadingBar, body, cancelButton, applyButton);
+        buildDialog(dialog, "Generate Transaksi dengan AI", loadingBar, body, cancelButton, applyButton);
         dialog.setWidth("640px");
         dialog.open();
     }
 
     private void openAddDialog(TransactionType type) {
-        TextField descriptionField = new TextField("Keterangan");
+        TextField descriptionField = new TextField(LABEL_DESCRIPTION);
         descriptionField.setWidthFull();
         TextField amountField = new TextField("Jumlah (Rp)");
         amountField.setPlaceholder("Contoh: 1000000");
@@ -485,16 +417,16 @@ public class FinanceView extends VerticalLayout {
             }
         });
 
-        Button cancelButton = new Button("Batal", VaadinIcon.CLOSE.create(), event -> dialog.close());
+        Button cancelButton = new Button(LABEL_CANCEL, VaadinIcon.CLOSE.create(), event -> dialog.close());
         VerticalLayout body = new VerticalLayout(descriptionField, amountField, uploadHint, upload);
         body.setPadding(false);
         body.setSpacing(true);
-        buildDialog(dialog, "Menambah " + type.label(), DialogTone.PRIMARY, loadingBar, body, cancelButton, saveButton);
+        buildDialog(dialog, "Menambah " + type.label(), loadingBar, body, cancelButton, saveButton);
         dialog.open();
     }
 
     private void openEditDialog(Transaction transaction) {
-        TextField descriptionField = new TextField("Keterangan");
+        TextField descriptionField = new TextField(LABEL_DESCRIPTION);
         descriptionField.setValue(transaction.getDescription());
         descriptionField.setWidthFull();
         TextField amountField = new TextField("Jumlah (Rp)");
@@ -553,11 +485,11 @@ public class FinanceView extends VerticalLayout {
             }
         });
 
-        Button cancelButton = new Button("Batal", VaadinIcon.CLOSE.create(), event -> dialog.close());
+        Button cancelButton = new Button(LABEL_CANCEL, VaadinIcon.CLOSE.create(), event -> dialog.close());
         VerticalLayout body = new VerticalLayout(descriptionField, amountField, typeSelect, uploadHint, upload);
         body.setPadding(false);
         body.setSpacing(true);
-        buildDialog(dialog, "Mengubah Transaksi #" + transaction.getId(), DialogTone.PRIMARY, loadingBar, body, cancelButton, saveButton);
+        buildDialog(dialog, "Mengubah Transaksi #" + transaction.getId(), loadingBar, body, cancelButton, saveButton);
         dialog.open();
     }
 
@@ -565,7 +497,7 @@ public class FinanceView extends VerticalLayout {
         Paragraph message = new Paragraph(
                 "Yakin ingin menghapus transaksi \"" + transaction.getDescription() + "\" (ID " + transaction.getId() + ")?"
         );
-        message.getStyle().set("margin", "0");
+        message.getStyle().set(MARGIN, "0");
 
         Dialog dialog = new Dialog();
         ProgressBar loadingBar = new ProgressBar();
@@ -580,20 +512,119 @@ public class FinanceView extends VerticalLayout {
             dialog.close();
         });
 
-        Button cancelButton = new Button("Batal", VaadinIcon.CLOSE.create(), event -> dialog.close());
-        buildDialog(dialog, "Menghapus Transaksi", DialogTone.DANGER, loadingBar, message, cancelButton, confirmButton);
+        Button cancelButton = new Button(LABEL_CANCEL, VaadinIcon.CLOSE.create(), event -> dialog.close());
+        buildDialog(dialog, "Menghapus Transaksi", loadingBar, message, cancelButton, confirmButton);
         dialog.open();
     }
 
-    private enum DialogTone {
-        PRIMARY,
-        DANGER
+    private void generateAiTransactions(
+            TextArea promptArea,
+            Grid<AiGeneratedTransaction> previewGrid,
+            List<AiGeneratedTransaction> generatedItems,
+            ProgressBar loadingBar,
+            Button generateButton,
+            Button applyButton,
+            Button cancelButton
+    ) {
+        String promptText = promptArea.getValue();
+        if (promptText == null || promptText.trim().isEmpty()) {
+            showError("Prompt catatan keuangan tidak boleh kosong");
+            return;
+        }
+        if (financeAiUseCase == null) {
+            showError("Layanan AI belum tersedia");
+            return;
+        }
+
+        UI ui = UI.getCurrent();
+        setAiBusy(true, loadingBar, generateButton, applyButton, cancelButton, promptArea);
+        ui.setPollInterval(400);
+
+        String prompt = promptText.trim();
+        CompletableFuture.supplyAsync(() -> requestAiTransactions(prompt))
+                .whenComplete((result, error) -> ui.access(() -> {
+                    try {
+                        showAiResult(result, error, previewGrid, generatedItems);
+                    } finally {
+                        setAiBusy(false, loadingBar, generateButton, applyButton, cancelButton, promptArea);
+                        applyButton.setEnabled(!generatedItems.isEmpty());
+                        ui.setPollInterval(-1);
+                    }
+                }));
+    }
+
+    private List<AiGeneratedTransaction> requestAiTransactions(String prompt) {
+        try {
+            return financeAiUseCase.generateTransactions(prompt);
+        } catch (DomainException ex) {
+            throw new IllegalStateException(ex.getMessage(), ex);
+        }
+    }
+
+    private void showAiResult(
+            List<AiGeneratedTransaction> result,
+            Throwable error,
+            Grid<AiGeneratedTransaction> previewGrid,
+            List<AiGeneratedTransaction> generatedItems
+    ) {
+        generatedItems.clear();
+        if (error != null) {
+            Throwable cause = error.getCause() != null ? error.getCause() : error;
+            previewGrid.setItems(generatedItems);
+            previewGrid.setVisible(false);
+            showError("Gagal menghasilkan konten AI: " + cause.getMessage());
+            return;
+        }
+        generatedItems.addAll(result);
+        previewGrid.setItems(generatedItems);
+        previewGrid.setVisible(true);
+        showSuccess("AI berhasil menghasilkan " + generatedItems.size() + " transaksi");
+    }
+
+    private void applyAiTransactions(
+            Dialog dialog,
+            List<AiGeneratedTransaction> generatedItems,
+            ProgressBar loadingBar,
+            Button generateButton,
+            Button applyButton,
+            Button cancelButton
+    ) {
+        if (generatedItems.isEmpty()) {
+            showError("Tidak ada transaksi yang dapat ditambahkan");
+            return;
+        }
+        loadingBar.setVisible(true);
+        applyButton.setEnabled(false);
+        generateButton.setEnabled(false);
+        cancelButton.setEnabled(false);
+        try {
+            User user = requireUser();
+            saveGeneratedItems(user, generatedItems);
+            showSuccess("Berhasil menambahkan " + generatedItems.size() + " transaksi dari AI");
+            dialog.close();
+            refreshAll();
+        } catch (ValidationException ex) {
+            showError("Validasi gagal: " + ex.getMessage());
+            loadingBar.setVisible(false);
+            applyButton.setEnabled(true);
+            generateButton.setEnabled(true);
+            cancelButton.setEnabled(true);
+        }
+    }
+
+    private void saveGeneratedItems(User user, List<AiGeneratedTransaction> generatedItems) {
+        if (financeAiUseCase != null) {
+            financeAiUseCase.saveGeneratedTransactions(user.getId(), generatedItems);
+            return;
+        }
+        for (AiGeneratedTransaction item : generatedItems) {
+            financeUseCase.addTransaction(user.getId(), item.description(), item.amount(), item.type());
+        }
     }
 
     private void buildDialog(
             Dialog dialog,
             String title,
-            DialogTone tone,
             ProgressBar loadingBar,
             Component bodyContent,
             Button... footerButtons
@@ -608,54 +639,54 @@ public class FinanceView extends VerticalLayout {
 
         Span headerTitle = new Span(title);
         headerTitle.getStyle()
-                .set("margin", "0")
-                .set("color", "#FFFFFF")
-                .set("font-size", "1.125rem")
-                .set("font-weight", "600")
-                .set("line-height", "1.4");
+                .set(MARGIN, "0")
+                .set(COLOR, COLOR_WHITE)
+                .set(FONT_SIZE, "1.125rem")
+                .set(FONT_WEIGHT, "600")
+                .set(LINE_HEIGHT, "1.4");
 
         Div header = new Div(headerTitle);
         header.getStyle()
-                .set("background", headerBackground)
-                .set("padding", "1rem 1.5rem")
-                .set("box-sizing", "border-box")
-                .set("width", "100%");
+                .set(BACKGROUND, headerBackground)
+                .set(PADDING, "1rem 1.5rem")
+                .set(BOX_SIZING, BORDER_BOX)
+                .set(WIDTH, "100%");
 
         loadingBar.setIndeterminate(true);
-        loadingBar.getStyle().set("margin", "0").set("height", "4px");
+        loadingBar.getStyle().set(MARGIN, "0").set("height", "4px");
 
         Div body = new Div(bodyContent);
         body.getStyle()
-                .set("background", "#FFFFFF")
-                .set("padding", "1.25rem 1.5rem")
-                .set("overflow", "hidden")
-                .set("box-sizing", "border-box")
-                .set("width", "100%");
+                .set(BACKGROUND, COLOR_WHITE)
+                .set(PADDING, "1.25rem 1.5rem")
+                .set(OVERFLOW, "hidden")
+                .set(BOX_SIZING, BORDER_BOX)
+                .set(WIDTH, "100%");
 
         Div footer = new Div();
         footer.getStyle()
-                .set("display", "flex")
-                .set("justify-content", "flex-end")
-                .set("align-items", "center")
+                .set(DISPLAY, "flex")
+                .set(JUSTIFY_CONTENT, "flex-end")
+                .set(ALIGN_ITEMS, CENTER)
                 .set("gap", "0.75rem")
-                .set("background", "#F3F4F6")
-                .set("border-top", "1px solid #E5E7EB")
-                .set("padding", "0.85rem 1.5rem 1.1rem")
-                .set("box-sizing", "border-box")
-                .set("width", "100%");
+                .set(BACKGROUND, "#F3F4F6")
+                .set("border-top", BORDER_LIGHT)
+                .set(PADDING, "0.85rem 1.5rem 1.1rem")
+                .set(BOX_SIZING, BORDER_BOX)
+                .set(WIDTH, "100%");
         for (Button btn : footerButtons) {
-            btn.getStyle().set("cursor", "pointer");
+            btn.getStyle().set(CURSOR, POINTER);
         }
         footer.add(footerButtons);
 
         Div shell = new Div(header, loadingBar, body, footer);
         shell.getStyle()
-                .set("display", "flex")
+                .set(DISPLAY, "flex")
                 .set("flex-direction", "column")
-                .set("width", "100%")
-                .set("overflow", "hidden")
-                .set("border-radius", "12px")
-                .set("background", "#FFFFFF");
+                .set(WIDTH, "100%")
+                .set(OVERFLOW, "hidden")
+                .set(BORDER_RADIUS, "12px")
+                .set(BACKGROUND, COLOR_WHITE);
 
         dialog.removeAll();
         dialog.add(shell);
@@ -665,23 +696,7 @@ public class FinanceView extends VerticalLayout {
     private void removeOverlayPadding(Dialog dialog) {
         dialog.addOpenedChangeListener(event -> {
             if (event.isOpened()) {
-                dialog.getElement().executeJs("""
-                        const overlay = this.$.overlay;
-                        if (!overlay || !overlay.shadowRoot) {
-                          return;
-                        }
-                        const content = overlay.shadowRoot.querySelector('[part="content"]');
-                        if (content) {
-                          content.style.padding = '0';
-                          content.style.overflow = 'visible';
-                          content.style.maxHeight = 'none';
-                        }
-                        const overlayPart = overlay.shadowRoot.querySelector('[part="overlay"]');
-                        if (overlayPart) {
-                          overlayPart.style.padding = '0';
-                          overlayPart.style.overflow = 'hidden';
-                        }
-                        """);
+                dialog.getElement().executeJs(REMOVE_OVERLAY_PADDING_JS);
             }
         });
     }

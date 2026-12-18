@@ -1,5 +1,6 @@
 package org.delcom.ifs25019springbootcashflow.framework.view;
 
+import static org.delcom.ifs25019springbootcashflow.framework.view.UiConst.*;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -30,11 +31,11 @@ final class PageCard {
 
         if (fullHeight) {
             body.setSizeFull();
-            body.getStyle().set("min-height", "0").set("flex", "1 1 auto");
+            body.getStyle().set(MIN_HEIGHT, "0").set("flex", "1 1 auto");
             if (content.length > 0) {
                 Component last = content[content.length - 1];
                 body.setFlexGrow(1, last);
-                last.getElement().getStyle().set("min-height", "0");
+                last.getElement().getStyle().set(MIN_HEIGHT, "0");
             }
         }
 
@@ -43,18 +44,18 @@ final class PageCard {
         if (fullHeight) {
             card.setHeightFull();
             card.getStyle()
-                    .set("display", "flex")
+                    .set(DISPLAY, "flex")
                     .set("flex-direction", "column")
-                    .set("min-height", "0")
-                    .set("overflow", "hidden");
+                    .set(MIN_HEIGHT, "0")
+                    .set(OVERFLOW, "hidden");
         }
         card.getStyle()
-                .set("background", "#FFFFFF")
-                .set("border", "1px solid #E5E7EB")
-                .set("border-radius", "12px")
-                .set("padding", "1rem 1.1rem")
+                .set(BACKGROUND, COLOR_WHITE)
+                .set(BORDER, BORDER_LIGHT)
+                .set(BORDER_RADIUS, "12px")
+                .set(PADDING, "1rem 1.1rem")
                 .set("box-shadow", "0 8px 24px rgba(15, 23, 42, 0.06)")
-                .set("box-sizing", "border-box");
+                .set(BOX_SIZING, BORDER_BOX);
         return card;
     }
 }

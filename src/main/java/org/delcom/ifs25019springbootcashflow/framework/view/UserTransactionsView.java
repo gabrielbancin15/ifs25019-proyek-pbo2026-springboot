@@ -1,5 +1,6 @@
 package org.delcom.ifs25019springbootcashflow.framework.view;
 
+import static org.delcom.ifs25019springbootcashflow.framework.view.UiConst.*;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
@@ -44,11 +45,11 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
         setSizeFull();
         setPadding(true);
         setSpacing(false);
-        getStyle().set("background", "#F3F4F6");
+        getStyle().set(BACKGROUND, "#F3F4F6");
 
-        title.getStyle().set("margin", "0");
-        summaryLabel.getStyle().set("margin", "0.25rem 0").set("color", "#374151").set("font-weight", "600");
-        empty.getStyle().set("margin", "0").set("color", "#4B5563");
+        title.getStyle().set(MARGIN, "0");
+        summaryLabel.getStyle().set(MARGIN, "0.25rem 0").set(COLOR, "#374151").set(FONT_WEIGHT, "600");
+        empty.getStyle().set(MARGIN, "0").set(COLOR, COLOR_GRAY_600);
 
         grid.addComponentColumn(transaction -> {
             if (transaction.getProofPath() == null || transaction.getProofPath().isBlank()) {
@@ -57,7 +58,7 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
             return ImagePreviewDialog.clickableThumbnail("/uploads/" + transaction.getProofPath(), "Bukti", "48px");
         }).setHeader("Bukti").setAutoWidth(true);
         grid.addColumn(Transaction::getId).setHeader("ID").setAutoWidth(true);
-        grid.addColumn(Transaction::getDescription).setHeader("Keterangan").setFlexGrow(1);
+        grid.addColumn(Transaction::getDescription).setHeader(LABEL_DESCRIPTION).setFlexGrow(1);
         grid.addColumn(transaction -> presenter.formatMoney(transaction.getAmount())).setHeader("Jumlah").setAutoWidth(true);
         grid.addColumn(presenter::formatType).setHeader("Tipe").setAutoWidth(true);
         grid.addColumn(presenter::formatCreatedAt).setHeader("Waktu").setAutoWidth(true);

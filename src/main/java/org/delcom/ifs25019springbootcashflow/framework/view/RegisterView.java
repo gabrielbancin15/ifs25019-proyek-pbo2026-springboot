@@ -1,5 +1,6 @@
 package org.delcom.ifs25019springbootcashflow.framework.view;
 
+import static org.delcom.ifs25019springbootcashflow.framework.view.UiConst.*;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
@@ -38,7 +39,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         setSizeFull();
         setJustifyContentMode(JustifyContentMode.CENTER);
         setAlignItems(Alignment.CENTER);
-        getStyle().set("background", "#F3F4F6");
+        getStyle().set(BACKGROUND, "#F3F4F6");
 
         TextField fullName = new TextField("Nama Lengkap");
         TextField username = new TextField("Username");
@@ -77,7 +78,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         registerButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         registerButton.setWidthFull();
         registerButton.getStyle().set("margin-top", "0.85rem");
-        registerButton.getStyle().set("cursor", "pointer");
+        registerButton.getStyle().set(CURSOR, POINTER);
         fullName.addKeyUpListener(Key.ENTER, event -> submit.run());
         username.addKeyUpListener(Key.ENTER, event -> submit.run());
         password.addKeyUpListener(Key.ENTER, event -> submit.run());
@@ -85,16 +86,16 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         Image logo = new Image("icons/sidakdel.svg", "Logo SidakDel");
         logo.setWidth("56px"); logo.setHeight("56px");
         H1 title = new H1("Buat Akun Mahasiswa");
-        title.getStyle().set("margin", "0").set("color", "#163A5F").set("font-size", "1.45rem");
+        title.getStyle().set(MARGIN, "0").set(COLOR, COLOR_NAVY).set(FONT_SIZE, "1.45rem");
 
         Paragraph subtitle = new Paragraph("Daftarkan akun untuk mengakses layanan SidakDel.");
-        subtitle.getStyle().set("margin", "0 0 0.15rem 0").set("color", "#4B5563");
+        subtitle.getStyle().set(MARGIN, "0 0 0.15rem 0").set(COLOR, COLOR_GRAY_600);
 
         RouterLink loginLink = new RouterLink("Sudah punya akun? Masuk", LoginView.class);
         loginLink.getStyle()
                 .set("align-self", "flex-end")
                 .set("text-align", "right")
-                .set("cursor", "pointer");
+                .set(CURSOR, POINTER);
 
         VerticalLayout form = new VerticalLayout(
                 logo,
@@ -110,20 +111,20 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         form.setSpacing(false);
         form.setWidthFull();
         form.getStyle().set("gap", "0.45rem");
-        fullName.getStyle().set("margin", "0");
-        username.getStyle().set("margin", "0");
-        password.getStyle().set("margin", "0");
+        fullName.getStyle().set(MARGIN, "0");
+        username.getStyle().set(MARGIN, "0");
+        password.getStyle().set(MARGIN, "0");
 
         Div card = new Div(form);
         card.getStyle()
-                .set("width", "100%")
+                .set(WIDTH, "100%")
                 .set("max-width", "420px")
-                .set("background", "#FFFFFF")
-                .set("border", "1px solid #E5E7EB")
-                .set("border-radius", "12px")
-                .set("padding", "1.35rem 1.35rem")
+                .set(BACKGROUND, COLOR_WHITE)
+                .set(BORDER, BORDER_LIGHT)
+                .set(BORDER_RADIUS, "12px")
+                .set(PADDING, "1.35rem 1.35rem")
                 .set("box-shadow", "0 8px 24px rgba(15, 23, 42, 0.08)")
-                .set("box-sizing", "border-box");
+                .set(BOX_SIZING, BORDER_BOX);
 
         add(card);
     }

@@ -1,5 +1,6 @@
 package org.delcom.ifs25019springbootcashflow.framework.view;
 
+import static org.delcom.ifs25019springbootcashflow.framework.view.UiConst.*;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -49,7 +50,7 @@ public class ProfileView extends VerticalLayout {
         setSizeFull();
         setPadding(true);
         setSpacing(false);
-        getStyle().set("background", "#F3F4F6");
+        getStyle().set(BACKGROUND, "#F3F4F6");
 
         User user = AuthSession.currentUser().orElseThrow();
 
@@ -86,12 +87,12 @@ public class ProfileView extends VerticalLayout {
         loadingBar.setWidthFull();
 
         Button savePhoto = new Button("Simpan Foto");
-        savePhoto.getStyle().set("cursor", "pointer");
+        savePhoto.getStyle().set(CURSOR, POINTER);
 
         Button saveProfile = new Button("Simpan Profil");
         saveProfile.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         saveProfile.getStyle().set("margin-top", "0.5rem");
-        saveProfile.getStyle().set("cursor", "pointer");
+        saveProfile.getStyle().set(CURSOR, POINTER);
 
         savePhoto.addClickListener(event -> {
             loadingBar.setVisible(true);
@@ -140,12 +141,12 @@ public class ProfileView extends VerticalLayout {
         });
 
         H1 title = new H1("Profil");
-        title.getStyle().set("margin", "0");
+        title.getStyle().set(MARGIN, "0");
         Paragraph subtitle = new Paragraph("Perbarui nama, password, dan foto profil.");
-        subtitle.getStyle().set("margin", "0").set("color", "#4B5563");
+        subtitle.getStyle().set(MARGIN, "0").set(COLOR, COLOR_GRAY_600);
 
         Span photoLabel = new Span("Foto Profil");
-        photoLabel.getStyle().set("font-weight", "600").set("color", "#1F2937");
+        photoLabel.getStyle().set(FONT_WEIGHT, "600").set(COLOR, COLOR_GRAY_800);
 
         HorizontalLayout photoRow = new HorizontalLayout(photoFrame, photoPlaceholder);
         photoRow.setAlignItems(FlexComponent.Alignment.CENTER);
@@ -170,39 +171,39 @@ public class ProfileView extends VerticalLayout {
     }
 
     private void configurePhotoFrame() {
-        photoPreview.setWidth("120px");
-        photoPreview.setHeight("120px");
+        photoPreview.setWidth(SIZE_120PX);
+        photoPreview.setHeight(SIZE_120PX);
         photoPreview.getStyle()
-                .set("border-radius", "50%")
+                .set(BORDER_RADIUS, "50%")
                 .set("object-fit", "cover")
-                .set("display", "block")
-                .set("cursor", "zoom-in");
+                .set(DISPLAY, BLOCK)
+                .set(CURSOR, "zoom-in");
         photoPreview.getElement().setAttribute("title", "Klik untuk memperbesar");
         photoPreview.addClickListener(
                 event -> ImagePreviewDialog.open(photoPreview.getSrc(), photoPreview.getAlt().orElse("Foto profil")));
 
         photoInitial.getStyle()
-                .set("width", "120px")
-                .set("height", "120px")
-                .set("border-radius", "50%")
-                .set("display", "inline-flex")
-                .set("align-items", "center")
-                .set("justify-content", "center")
-                .set("background", "#DBEAFE")
-                .set("color", "#1D4ED8")
-                .set("font-weight", "700")
-                .set("font-size", "2.5rem");
+                .set(WIDTH, SIZE_120PX)
+                .set("height", SIZE_120PX)
+                .set(BORDER_RADIUS, "50%")
+                .set(DISPLAY, "inline-flex")
+                .set(ALIGN_ITEMS, CENTER)
+                .set(JUSTIFY_CONTENT, CENTER)
+                .set(BACKGROUND, "#DBEAFE")
+                .set(COLOR, COLOR_BLUE_700)
+                .set(FONT_WEIGHT, "700")
+                .set(FONT_SIZE, "2.5rem");
 
         photoFrame.getStyle()
-                .set("width", "120px")
-                .set("height", "120px")
-                .set("border-radius", "50%")
-                .set("overflow", "hidden")
-                .set("border", "3px solid #93C5FD")
-                .set("flex-shrink", "0")
-                .set("background", "#EFF6FF");
+                .set(WIDTH, SIZE_120PX)
+                .set("height", SIZE_120PX)
+                .set(BORDER_RADIUS, "50%")
+                .set(OVERFLOW, "hidden")
+                .set(BORDER, "3px solid #93C5FD")
+                .set(FLEX_SHRINK, "0")
+                .set(BACKGROUND, "#EFF6FF");
 
-        photoPlaceholder.getStyle().set("color", "#6B7280");
+        photoPlaceholder.getStyle().set(COLOR, "#6B7280");
     }
 
     private void refreshPhoto(User user) {

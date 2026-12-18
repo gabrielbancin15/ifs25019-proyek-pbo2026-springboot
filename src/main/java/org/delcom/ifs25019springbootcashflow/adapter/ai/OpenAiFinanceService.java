@@ -23,6 +23,8 @@ import java.util.Map;
  */
 public class OpenAiFinanceService implements IFinanceAiService {
 
+    private static final String CONTENT = "content";
+
     private final String endpoint;
     private final String apiKey;
     private final String model;
@@ -96,8 +98,8 @@ public class OpenAiFinanceService implements IFinanceAiService {
             Map<String, Object> payload = Map.of(
                     "model", selectedModel,
                     "messages", List.of(
-                            Map.of("role", "system", "content", systemInstruction),
-                            Map.of("role", "user", "content", prompt)
+                            Map.of("role", "system", CONTENT, systemInstruction),
+                            Map.of("role", "user", CONTENT, prompt)
                     ),
                     "temperature", 0.3
             );
@@ -115,11 +117,11 @@ public class OpenAiFinanceService implements IFinanceAiService {
                 throw new DomainException("Respon AI tidak memiliki pilihan (choices)");
             }
             JsonNode message = choices.get(0).get("message");
-            if (message == null || message.get("content") == null) {
+            if (message == null || message.get(CONTENT) == null) {
                 throw new DomainException("Konten respon AI kosong");
             }
 
-            String content = stripMarkdownCodeFence(message.get("content").asText().trim());
+            String content = stripMarkdownCodeFence(message.get(CONTENT).asText().trim());
             JsonNode arrayNode = objectMapper.readTree(content);
             if (!arrayNode.isArray()) {
                 throw new DomainException("Format konten respon AI bukan merupakan JSON array");

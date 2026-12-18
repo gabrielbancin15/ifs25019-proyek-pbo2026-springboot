@@ -1,5 +1,6 @@
 package org.delcom.ifs25019springbootcashflow.framework.view;
 
+import static org.delcom.ifs25019springbootcashflow.framework.view.UiConst.*;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
@@ -38,7 +39,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         setSizeFull();
         setJustifyContentMode(JustifyContentMode.CENTER);
         setAlignItems(Alignment.CENTER);
-        getStyle().set("background", "#F3F4F6");
+        getStyle().set(BACKGROUND, "#F3F4F6");
 
         TextField username = new TextField("Username");
         PasswordField password = new PasswordField("Password");
@@ -77,23 +78,23 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         loginButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         loginButton.setWidthFull();
         loginButton.getStyle().set("margin-top", "0.85rem");
-        loginButton.getStyle().set("cursor", "pointer");
+        loginButton.getStyle().set(CURSOR, POINTER);
         username.addKeyUpListener(Key.ENTER, event -> submit.run());
         password.addKeyUpListener(Key.ENTER, event -> submit.run());
 
         Image logo = new Image("icons/sidakdel.svg", "Logo SidakDel");
         logo.setWidth("64px"); logo.setHeight("64px");
         H1 title = new H1("SidakDel");
-        title.getStyle().set("margin", "0").set("color", "#163A5F").set("font-size", "1.7rem");
+        title.getStyle().set(MARGIN, "0").set(COLOR, COLOR_NAVY).set(FONT_SIZE, "1.7rem");
 
         Paragraph subtitle = new Paragraph("Sistem Informasi Disiplin dan Kebersihan Asrama IT Del");
-        subtitle.getStyle().set("margin", "0 0 0.15rem 0").set("color", "#4B5563");
+        subtitle.getStyle().set(MARGIN, "0 0 0.15rem 0").set(COLOR, COLOR_GRAY_600);
 
         RouterLink registerLink = new RouterLink("Belum punya akun? Daftar", RegisterView.class);
         registerLink.getStyle()
                 .set("align-self", "flex-end")
                 .set("text-align", "right")
-                .set("cursor", "pointer");
+                .set(CURSOR, POINTER);
 
         VerticalLayout form = new VerticalLayout(
                 logo,
@@ -107,20 +108,20 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         form.setPadding(false);
         form.setSpacing(false);
         form.setWidthFull();
-        form.getStyle().set("gap", "0.45rem").set("align-items", "stretch");
-        username.getStyle().set("margin", "0");
-        password.getStyle().set("margin", "0");
+        form.getStyle().set("gap", "0.45rem").set(ALIGN_ITEMS, "stretch");
+        username.getStyle().set(MARGIN, "0");
+        password.getStyle().set(MARGIN, "0");
 
         Div card = new Div(form);
         card.getStyle()
-                .set("width", "100%")
+                .set(WIDTH, "100%")
                 .set("max-width", "420px")
-                .set("background", "#FFFFFF")
-                .set("border", "1px solid #E5E7EB")
-                .set("border-radius", "12px")
-                .set("padding", "1.35rem 1.35rem")
+                .set(BACKGROUND, COLOR_WHITE)
+                .set(BORDER, BORDER_LIGHT)
+                .set(BORDER_RADIUS, "12px")
+                .set(PADDING, "1.35rem 1.35rem")
                 .set("box-shadow", "0 8px 24px rgba(15, 23, 42, 0.08)")
-                .set("box-sizing", "border-box");
+                .set(BOX_SIZING, BORDER_BOX);
 
         add(card);
     }
