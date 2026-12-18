@@ -88,16 +88,6 @@ pipeline {
         }
 
         // ============================================================
-        // JACOCO 100% (gate eksplisit, dieksekusi oleh mvnw clean verify)
-        // ============================================================
-        stage('Jacoco 100%') {
-            steps {
-                echo "=== Jacoco coverage gate ==="
-                echo "jacoco:check pada verify mensyaratkan INSTRUCTION, BRANCH, LINE, METHOD, dan CLASS = 100%."
-            }
-        }
-
-        // ============================================================
         // TRIVY SECURITY SCAN
         // ============================================================
         stage('Trivy Security Scan') {
