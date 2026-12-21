@@ -2,12 +2,16 @@ package org.delcom.ifs25019springbootcashflow.framework.view;
 
 import static org.delcom.ifs25019springbootcashflow.framework.view.UiConst.*;
 import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.contextmenu.ContextMenu;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Header;
 import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.html.Main;
+import com.vaadin.flow.component.html.Nav;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -36,6 +40,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
     private final Image headerAvatarImage = new Image();
     private final Span headerAvatarInitial = new Span();
     private final Div headerAvatar = new Div();
+    private final Main main = new Main();
 
     private record NavEntry(RouterLink link, String pathPrefix) {
     }
@@ -46,6 +51,19 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
         AuthSession.currentUser(userRepository);
         createHeader();
         createDrawer();
+
+        main.setSizeFull();
+        main.getStyle().set(DISPLAY, "flex").set("flex-direction", "column");
+        setContent(main);
+    }
+
+    /** Halaman ditampilkan di dalam landmark <main>. */
+    @Override
+    public void showRouterLayoutContent(HasElement content) {
+        main.getElement().removeAllChildren();
+        if (content != null) {
+            main.getElement().appendChild(content.getElement());
+        }
     }
 
     private void createHeader() {
@@ -62,7 +80,9 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
         header.getStyle()
                 .set(BACKGROUND, COLOR_WHITE)
                 .set("border-bottom", BORDER_LIGHT);
-        addToNavbar(header);
+        Header landmark = new Header(header);
+        landmark.setWidthFull();
+        addToNavbar(landmark);
     }
 
     private HorizontalLayout appBrandTitle(String fontSize, String iconSize) {
@@ -253,7 +273,10 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
 
         drawer.add(brand, menu);
         drawer.expand(menu);
-        addToDrawer(drawer);
+        Nav navigation = new Nav(drawer);
+        navigation.setSizeFull();
+        navigation.getElement().setAttribute("aria-label", "Menu utama");
+        addToDrawer(navigation);
     }
 
     private RouterLink navItem(

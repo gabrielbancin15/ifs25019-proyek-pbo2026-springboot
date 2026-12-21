@@ -36,6 +36,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
     public LoginView(AuthUseCase authUseCase, IUserRepository userRepository) {
         this.userRepository = userRepository;
 
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setJustifyContentMode(JustifyContentMode.CENTER);
         setAlignItems(Alignment.CENTER);

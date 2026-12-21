@@ -60,6 +60,10 @@ public class SidakDelView extends VerticalLayout {
         Tab ai = new Tab("SidakDel AI");
         Tabs tabs = new Tabs(overview, violations, inspections, canteen, appeals, ai);
         tabs.setWidthFull();
+        // Hapus tabindex pada wadah internal tablist (aturan aria-required-children).
+        tabs.addAttachListener(e -> tabs.getElement().executeJs(
+                "const fix = () => this.shadowRoot?.querySelector('#scroll')?.removeAttribute('tabindex');"
+                + "(this.updateComplete || Promise.resolve()).then(fix);"));
         inspections.setVisible(supervisor);
         canteen.setVisible(supervisor);
         tabs.addSelectedChangeListener(e -> showTab(tabs.getSelectedTab()));

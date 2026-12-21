@@ -19,6 +19,13 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
             conf.setFirstDelay(150);
             conf.setSecondDelay(600);
             conf.setThirdDelay(1500);
+
+            // Aksesibilitas: bahasa dokumen dan landmark untuk indikator koneksi.
+            uiEvent.getUI().getPage().executeJs(
+                    "document.documentElement.lang = 'id';"
+                    + "const i = document.querySelector('vaadin-connection-indicator');"
+                    + "if (i) { i.setAttribute('role', 'region');"
+                    + "i.setAttribute('aria-label', 'Status koneksi'); }");
         });
     }
 }
